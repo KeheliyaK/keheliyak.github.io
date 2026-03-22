@@ -1,0 +1,108 @@
+---
+layout: home
+title: Home
+---
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-molecules">
+    <div class="molecule-dot"></div>
+    <div class="molecule-dot"></div>
+    <div class="molecule-dot"></div>
+    <div class="molecule-dot"></div>
+    <div class="molecule-dot"></div>
+    <div class="molecule-dot"></div>
+    <div class="molecule-line"></div>
+    <div class="molecule-line"></div>
+    <div class="molecule-line"></div>
+  </div>
+  <div class="container">
+    <span class="hero-label">Researcher &amp; Educator</span>
+    <h1>Keheliya Kudahewa</h1>
+    <p class="hero-tagline">Exploring membranes, molecules and the physics behind life</p>
+    <a href="{{ '/about/' | relative_url }}" class="hero-cta">Learn more about my work &rarr;</a>
+  </div>
+</section>
+
+<!-- Section Cards -->
+<section class="section-cards">
+  <div class="container">
+    <p class="section-cards-title">Areas of Focus</p>
+    <div class="cards-grid">
+
+      <a href="{{ '/physics/' | relative_url }}" class="card" style="text-decoration:none;">
+        <span class="card-icon">&#9883;</span>
+        <h3>Physics</h3>
+        <p>From Olympiad-level problem solving to making physics fun for kids — classical mechanics, electromagnetism, thermodynamics and beyond.</p>
+        <span class="card-link">Explore Physics</span>
+      </a>
+
+      <a href="{{ '/biophysics/' | relative_url }}" class="card" style="text-decoration:none;">
+        <span class="card-icon">&#9878;</span>
+        <h3>Biophysics</h3>
+        <p>Lipid bilayer mechanics, molecular dynamics simulations, GROMACS workflows and the thermodynamic principles that govern living systems.</p>
+        <span class="card-link">Explore Biophysics</span>
+      </a>
+
+      <a href="{{ '/computational-physics/' | relative_url }}" class="card" style="text-decoration:none;">
+        <span class="card-icon">&#9881;</span>
+        <h3>Computational Physics</h3>
+        <p>MDAnalysis pipelines, machine learning for molecular data, Monte Carlo methods and the code that brings physics to life.</p>
+        <span class="card-link">Explore Computational</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- Latest Posts -->
+<section class="posts-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Latest Posts</h2>
+    </div>
+    <div class="posts-grid">
+      {% for post in site.posts limit:3 %}
+      <div class="post-card">
+        <div class="post-card-meta">
+          <time>{{ post.date | date: "%b %d, %Y" }}</time>
+          {% if post.categories.first %}
+          <span class="tag">{{ post.categories.first }}</span>
+          {% endif %}
+        </div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
+      </div>
+      {% endfor %}
+
+      {% if site.posts.size == 0 %}
+      <div class="post-card">
+        <div class="post-card-meta">
+          <time>Coming soon</time>
+          <span class="tag">Update</span>
+        </div>
+        <h3>Posts are on the way!</h3>
+        <p>Check back soon for articles on membrane physics, simulation tutorials and physics problem sets.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- About Blurb -->
+<section class="about-blurb">
+  <div class="container">
+    <div class="about-blurb-inner">
+      <div>
+        <h2>About Me</h2>
+        <p>I'm Keheliya Kudahewa — a physicist fascinated by the boundary between biology and physics. My work centres on understanding how lipid membranes behave at the molecular level, using a combination of theory, molecular dynamics simulations and computational analysis.</p>
+        <p>This site is my notebook: a place to share what I learn, collect resources for fellow researchers and students, and write about the beautiful physics that underpins life.</p>
+        <a href="{{ '/about/' | relative_url }}" class="btn">Read my full bio &rarr;</a>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-icon">&#9878;</div>
+        <p>Membranes, molecules, simulations</p>
+      </div>
+    </div>
+  </div>
+</section>
